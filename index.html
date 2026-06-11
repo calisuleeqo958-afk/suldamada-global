@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suldamada Global - TaskEarn</title>
+    <script src="https://cdn.jsdelivr.net/npm/lucide-static@0.300.0/lib/lucide.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background-color: #0d1117; color: #ffffff; display: flex; justify-content: center; min-height: 100vh; }
+        .app-container { width: 100%; max-width: 450px; background-color: #0b0e14; padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+        .balance-card { background: linear-gradient(135deg, #ff5e00, #ff0055); border-radius: 16px; padding: 25px; }
+        .balance-amount { font-size: 36px; font-weight: 700; }
+        .task-card { background-color: #161b22; border: 1px solid #21262d; border-radius: 16px; padding: 20px; display: flex; justify-content: space-between; align-items: center; }
+        .task-btn { background-color: #006b3d; color: #00ff87; border: none; padding: 14px 24px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+        .withdraw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .withdraw-btn { border: none; border-radius: 12px; padding: 18px; color: white; cursor: pointer; }
+        .w-evc { background-color: #1f2937; }
+        .w-binance { grid-column: span 2; background-color: #78350f; color: #fbbf24; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <h2>Suldamada Global</h2>
+        <div class="balance-card">
+            <p>Haraagaaga</p>
+            <p class="balance-amount">$<span id="balance">21.75</span></p>
+        </div>
+        <div class="task-card">
+            <div>
+                <h3>Daawashada Xayeysiiska</h3>
+                <p>Daawo 30-sekend.</p>
+            </div>
+            <button class="task-btn" onclick="startTask()">Daawo</button>
+        </div>
+        <div class="withdraw-grid">
+            <button class="withdraw-btn w-evc" onclick="withdraw('EVC Plus')">EVC Plus</button>
+            <button class="withdraw-btn w-evc" onclick="withdraw('Visa')">Visa</button>
+            <button class="withdraw-btn w-binance" onclick="withdraw('Binance')">Binance Pay</button>
+        </div>
+    </div>
+    <script>
+        let balance = 21.75;
+        function startTask() {
+            alert("Hawshu wey bilaabatay...");
+            setTimeout(() => { balance += 5.50; document.getElementById('balance').innerText = balance.toFixed(2); alert("Hambalyo! $5.50 lagu daray."); }, 2000);
+        }
+        function withdraw(method) {
+            alert("Codsigaaga " + method + " waa la gudbiyay!");
+        }
+    </script>
+</body>
+</html>
+
