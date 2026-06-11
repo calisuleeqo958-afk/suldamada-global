@@ -1,18 +1,20 @@
-# suldamada-global<!DOCTYPE html>
-<html lang="so">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Suldamada Global</title>
     <style>
-        body { background-color: #0d1117; color: #ffffff; font-family: sans-serif; display: flex; justify-content: center; padding: 20px; }
-        .app-container { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 20px; }
-        .balance-card { background: linear-gradient(135deg, #ff5e00, #ff0055); border-radius: 16px; padding: 25px; }
-        .task-card { background-color: #161b22; padding: 20px; border-radius: 16px; display: flex; justify-content: space-between; align-items: center; }
-        .btn-green { background-color: #008037; color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; }
-        .grid-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-        .btn-pay { background-color: #21262d; border: 1px solid #30363d; color: white; padding: 15px; border-radius: 8px; cursor: pointer; }
-        .btn-binance { grid-column: span 2; background-color: #78350f; color: #fbbf24; padding: 15px; border-radius: 8px; border: none; cursor: pointer; }
+        body { background-color: #0d1117; color: white; font-family: sans-serif; display: flex; justify-content: center; padding: 20px; }
+        .app-container { width: 100%; max-width: 400px; }
+        .balance-card { background: linear-gradient(135deg, #ff5e00, #ff0055); padding: 25px; border-radius: 16px; margin-bottom: 20px; text-align: center; }
+        input { width: 100%; padding: 15px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #333; background: #161b22; color: white; box-sizing: border-box; }
+        .btn { width: 100%; padding: 15px; margin-bottom: 10px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; color: white; }
+        .btn-ad { background: #6366f1; } /* Midabka badhanka xayaysiiska */
+        .btn-evc { background: #008037; }
+        .btn-mpesa { background: #4caf50; }
+        .btn-visa { background: #1e3a8a; }
+        .btn-binance { background: #f59e0b; }
     </style>
 </head>
 <body>
@@ -20,31 +22,39 @@
         <h2>Suldamada Global</h2>
         <div class="balance-card">
             <p>Haraagaaga</p>
-            <h1>$<span id="balance">32.75</span></h1>
+            <h1>$<span id="balance">27.25</span></h1>
         </div>
-        <div class="task-card">
-            <div><p>Daawashada Xayeysiiska</p></div>
-            <button class="btn-green" onclick="watchAd()">Daawashada</button>
-        </div>
-        <div class="grid-btns">
-            <button class="btn-pay" onclick="withdraw('EVC Plus')">EVC Plus</button>
-            <button class="btn-pay" onclick="withdraw('Visa')">Visa</button>
-            <button class="btn-binance" onclick="withdraw('Binance Pay')">Binance Pay</button>
-        </div>
+        
+        <button class="btn btn-ad" onclick="watchAd()">Watch Ad to Earn $5.50</button>
+        
+        <input type="text" id="phone" placeholder="Geli lambarkaaga ama ID-gaaga">
+        
+        <button class="btn btn-evc" onclick="withdraw('EVC Plus')">Withdraw EVC Plus</button>
+        <button class="btn btn-mpesa" onclick="withdraw('M-Pesa Kenya')">Withdraw M-Pesa</button>
+        <button class="btn btn-visa" onclick="withdraw('Visa')">Withdraw Visa</button>
+        <button class="btn btn-binance" onclick="withdraw('Binance Pay')">Withdraw Binance Pay</button>
     </div>
+
     <script>
-        let balance = 32.75;
+        let currentBalance = 27.25;
         function watchAd() {
-            alert("Hawshu wey bilaabatay... fadlan sug 2 ilbiriqsi.");
+            alert("Xayeysiiska waa la bilaabay, fadlan sug 3 ilbiriqsi...");
             setTimeout(() => {
-                balance += 5.50;
-                document.getElementById('balance').innerText = balance.toFixed(2);
+                currentBalance += 5.50;
+                document.getElementById('balance').innerText = currentBalance.toFixed(2);
                 alert("Hambalyo! $5.50 ayaa lagu daray haraagaaga.");
-            }, 2000);
+            }, 3000);
         }
+
         function withdraw(method) {
-            alert("Codsigaaga bixitaanka ee " + method + " waa la gudbiyay! Waxaa lagugu soo xiriiri doonaa 24 saac gudahood.");
+            let phone = document.getElementById('phone').value;
+            if (phone.length < 5) {
+                alert("Fadlan geli lambar ama ID sax ah!");
+            } else {
+                alert("Mahadsanid! Codsigaaga " + method + " ee " + phone + " waa la gudbiyay.");
+            }
         }
     </script>
 </body>
 </html>
+
